@@ -1,0 +1,7 @@
+{
+  "name": "rickandmortyAPI",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
