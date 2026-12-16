@@ -1,17 +1,169 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Lista de personagens
-    </ion-title>
+    <ion-title>Personagens — Rick and Morty</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <section class="filters-panel">
+    <ion-searchbar
+      [(ngModel)]="searchName"
+      placeholder="Buscar por nome..."
+      debounce="350"
+      (ionInput)="applyFilters()"
+      (ionClear)="applyFilters()"
+    ></ion-searchbar>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" sizeMd="4">
+          <ion-item>
+            <ion-select
+              label="Status"
+              labelPlacement="stacked"
+              [(ngModel)]="selectedStatus"
+              (ionChange)="applyFilters()"
+            >
+              <ion-select-option value="">Todos</ion-select-option>
+              <ion-select-option value="Alive">Vivo</ion-select-option>
+              <ion-select-option value="Dead">Morto</ion-select-option>
+              <ion-select-option value="unknown">Desconhecido</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12" sizeMd="4">
+          <ion-item>
+            <ion-select
+              label="Gênero"
+              labelPlacement="stacked"
+              [(ngModel)]="selectedGender"
+              (ionChange)="applyFilters()"
+            >
+              <ion-select-option value="">Todos</ion-select-option>
+              <ion-select-option value="Male">Masculino</ion-select-option>
+              <ion-select-option value="Female">Feminino</ion-select-option>
+              <ion-select-option value="Genderless">Sem gênero</ion-select-option>
+              <ion-select-option value="unknown">Desconhecido</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="12" sizeMd="4">
+          <ion-item>
+            <ion-input
+              label="Espécie"
+              labelPlacement="stacked"
+              [(ngModel)]="selectedSpecies"
+              placeholder="Ex.: Human, Alien"
+              (keyup.enter)="applyFilters()"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="filter-actions">
+      <ion-button size="small" (click)="applyFilters()">Filtrar</ion-button>
+      <ion-button size="small" fill="outline" color="medium" (click)="clearFilters()">
+        Limpar filtros
+      </ion-button>
+      <span class="result-counter" *ngIf="!isLoading && !errorMessage">
+        Total encontrado: {{ totalCount }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Estado: Carregando inicial -->
+  <div class="state-box" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando personagens...</p>
+  </div>
+
+  <!-- Estado: Falha de comunicação -->
+  <div class="state-box error-box" *ngIf="!isLoading && errorMessage">
+    <p>{{ errorMessage }}</p>
+    <ion-button (click)="loadCharacters(currentPage, false)">Tentar novamente</ion-button>
+  </div>
+
+  <!-- Estado: Nenhum resultado -->
+  <div class="state-box" *ngIf="!isLoading && !errorMessage && (notFound || characters.length === 0)">
+    <p>Nenhum personagem encontrado com os critérios selecionados.</p>
+    <ion-button fill="outline" (click)="clearFilters()">Limpar filtros</ion-button>
+  </div>
+
+  <!-- Listagem de Personagens -->
+  <ion-grid *ngIf="!isLoading && !errorMessage && characters.length > 0">
+    <ion-row>
+      <ion-col
+        size="12"
+        sizeSm="6"
+        sizeMd="4"
+        sizeLg="3"
+        *ngFor="let character of characters; trackBy: trackByCharacterId"
+      >
+        <ion-card class="character-card">
+          <img [src]="character.image" [alt]="character.name" loading="lazy" />
+
+          <ion-card-header>
+            <ion-card-title>{{ character.name }}</ion-card-title>
+            <ion-card-subtitle>
+              {{ character.species }} · {{ formatGender(character.gender) }}
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <div class="status-row">
+              <ion-badge [color]="getStatusColor(character.status)">
+                {{ formatStatus(character.status) }}
+              </ion-badge>
+            </div>
+
+            <p *ngIf="formatPlace(character.origin.name) as originName">
+              <strong>Origem:</strong> {{ originName }}
+            </p>
+
+            <p *ngIf="formatPlace(character.location.name) as currentLocation">
+              <strong>Localização atual:</strong> {{ currentLocation }}
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Paginação e Carregamento de Mais Resultados -->
+  <div
+    class="pagination-controls"
+    *ngIf="!isLoading && !errorMessage && characters.length > 0"
+  >
+    <div class="page-buttons">
+      <ion-button
+        fill="outline"
+        [disabled]="!hasPrevPage"
+        (click)="goToPage(currentPage - 1)"
+      >
+        Página anterior
+      </ion-button>
+
+      <span class="page-info">
+        Página {{ currentPage }} de {{ totalPages }}
+      </span>
+
+      <ion-button
+        fill="outline"
+        [disabled]="!hasNextPage"
+        (click)="goToPage(currentPage + 1)"
+      >
+        Próxima página
+      </ion-button>
+    </div>
+
+    <div class="load-more-box" *ngIf="hasNextPage">
+      <ion-button (click)="loadMore()" [disabled]="isLoadingMore">
+        <ion-spinner *ngIf="isLoadingMore" name="dots"></ion-spinner>
+        <span *ngIf="!isLoadingMore">Carregar mais personagens</span>
+      </ion-button>
+    </div>
+  </div>
 </ion-content>

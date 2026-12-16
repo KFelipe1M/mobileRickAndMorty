@@ -1,17 +1,163 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Lista de episódios
-    </ion-title>
+    <ion-title>Episódios — Rick and Morty</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <!-- Busca e Filtros -->
+  <section class="filters-panel">
+    <ion-searchbar
+      [(ngModel)]="searchName"
+      placeholder="Buscar por nome do episódio..."
+      debounce="350"
+      (ionInput)="applyFilters()"
+      (ionClear)="applyFilters()"
+    ></ion-searchbar>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" sizeMd="6">
+          <ion-item>
+            <ion-input
+              label="Código do episódio"
+              labelPlacement="stacked"
+              [(ngModel)]="searchCode"
+              placeholder="Ex.: S01E01 ou S01"
+              (keyup.enter)="applyFilters()"
+            ></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <div class="filter-actions">
+      <ion-button size="small" (click)="applyFilters()">Filtrar</ion-button>
+      <ion-button size="small" fill="outline" color="medium" (click)="clearFilters()">
+        Limpar filtros
+      </ion-button>
+      <span class="result-counter" *ngIf="!isLoading && !errorMessage">
+        Total encontrado: {{ totalCount }}
+      </span>
+    </div>
+  </section>
+
+  <!-- Personagens do episódio selecionado -->
+  <ion-card *ngIf="selectedEpisode" class="selected-episode-card">
+    <ion-card-header>
+      <ion-card-title>
+        Personagens em {{ selectedEpisode.episode }} — {{ selectedEpisode.name }}
+      </ion-card-title>
+      <ion-card-subtitle>
+        Data de exibição: {{ selectedEpisode.air_date }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="isLoadingCharacters" class="inline-loading">
+        <ion-spinner name="dots"></ion-spinner>
+        <span>A carregar personagens...</span>
+      </div>
+
+      <ion-list *ngIf="!isLoadingCharacters && episodeCharacters.length > 0">
+        <ion-item *ngFor="let char of episodeCharacters">
+          <ion-avatar slot="start">
+            <img [src]="char.image" [alt]="char.name" />
+          </ion-avatar>
+          <ion-label>
+            <h3>{{ char.name }}</h3>
+            <p>{{ char.species }} · {{ char.status }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button size="small" fill="outline" (click)="closeEpisodeCharacters()">
+        Fechar lista
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Estado: Carregando -->
+  <div class="state-box" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando episódios...</p>
+  </div>
+
+  <!-- Estado: Falha de comunicação -->
+  <div class="state-box error-box" *ngIf="!isLoading && errorMessage">
+    <p>{{ errorMessage }}</p>
+    <ion-button (click)="loadEpisodes(currentPage, false)">Tentar novamente</ion-button>
+  </div>
+
+  <!-- Estado: Nenhum resultado -->
+  <div class="state-box" *ngIf="!isLoading && !errorMessage && (notFound || episodes.length === 0)">
+    <p>Nenhum episódio encontrado com os critérios selecionados.</p>
+    <ion-button fill="outline" (click)="clearFilters()">Limpar filtros</ion-button>
+  </div>
+
+  <!-- Listagem de Episódios -->
+  <ion-grid *ngIf="!isLoading && !errorMessage && episodes.length > 0">
+    <ion-row>
+      <ion-col
+        size="12"
+        sizeSm="6"
+        sizeMd="4"
+        *ngFor="let episode of episodes; trackBy: trackByEpisodeId"
+      >
+        <ion-card class="episode-card">
+          <ion-card-header>
+            <ion-card-subtitle>{{ episode.episode }}</ion-card-subtitle>
+            <ion-card-title>{{ episode.name }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p><strong>Exibição:</strong> {{ episode.air_date }}</p>
+            <p><strong>Personagens:</strong> {{ episode.characters.length }}</p>
+
+            <ion-button
+              size="small"
+              fill="outline"
+              (click)="viewEpisodeCharacters(episode)"
+            >
+              Ver personagens
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Paginação e Carregar Mais -->
+  <div
+    class="pagination-controls"
+    *ngIf="!isLoading && !errorMessage && episodes.length > 0"
+  >
+    <div class="page-buttons">
+      <ion-button
+        fill="outline"
+        [disabled]="!hasPrevPage"
+        (click)="goToPage(currentPage - 1)"
+      >
+        Página anterior
+      </ion-button>
+
+      <span class="page-info">
+        Página {{ currentPage }} de {{ totalPages }}
+      </span>
+
+      <ion-button
+        fill="outline"
+        [disabled]="!hasNextPage"
+        (click)="goToPage(currentPage + 1)"
+      >
+        Próxima página
+      </ion-button>
+    </div>
+
+    <div class="load-more-box" *ngIf="hasNextPage">
+      <ion-button (click)="loadMore()" [disabled]="isLoadingMore">
+        <ion-spinner *ngIf="isLoadingMore" name="dots"></ion-spinner>
+        <span *ngIf="!isLoadingMore">Carregar mais episódios</span>
+      </ion-button>
+    </div>
+  </div>
 </ion-content>
