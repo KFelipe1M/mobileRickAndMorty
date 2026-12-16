@@ -74,25 +74,21 @@
     </div>
   </section>
 
-  <!-- Estado: Carregando inicial -->
   <div class="state-box" *ngIf="isLoading">
     <ion-spinner name="crescent"></ion-spinner>
     <p>Carregando personagens...</p>
   </div>
 
-  <!-- Estado: Falha de comunicação -->
   <div class="state-box error-box" *ngIf="!isLoading && errorMessage">
     <p>{{ errorMessage }}</p>
     <ion-button (click)="loadCharacters(currentPage, false)">Tentar novamente</ion-button>
   </div>
 
-  <!-- Estado: Nenhum resultado -->
   <div class="state-box" *ngIf="!isLoading && !errorMessage && (notFound || characters.length === 0)">
-    <p>Nenhum personagem encontrado com os critérios selecionados.</p>
+    <p>Nenhum personagem encontrado.</p>
     <ion-button fill="outline" (click)="clearFilters()">Limpar filtros</ion-button>
   </div>
 
-  <!-- Listagem de Personagens -->
   <ion-grid *ngIf="!isLoading && !errorMessage && characters.length > 0">
     <ion-row>
       <ion-col
@@ -132,7 +128,6 @@
     </ion-row>
   </ion-grid>
 
-  <!-- Paginação e Carregamento de Mais Resultados -->
   <div
     class="pagination-controls"
     *ngIf="!isLoading && !errorMessage && characters.length > 0"
@@ -159,11 +154,5 @@
       </ion-button>
     </div>
 
-    <div class="load-more-box" *ngIf="hasNextPage">
-      <ion-button (click)="loadMore()" [disabled]="isLoadingMore">
-        <ion-spinner *ngIf="isLoadingMore" name="dots"></ion-spinner>
-        <span *ngIf="!isLoadingMore">Carregar mais personagens</span>
-      </ion-button>
-    </div>
   </div>
 </ion-content>

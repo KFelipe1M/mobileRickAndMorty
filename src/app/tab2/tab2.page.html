@@ -113,13 +113,6 @@
             <p><strong>Exibição:</strong> {{ episode.air_date }}</p>
             <p><strong>Personagens:</strong> {{ episode.characters.length }}</p>
 
-            <ion-button
-              size="small"
-              fill="outline"
-              (click)="viewEpisodeCharacters(episode)"
-            >
-              Ver personagens
-            </ion-button>
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -153,11 +146,5 @@
       </ion-button>
     </div>
 
-    <div class="load-more-box" *ngIf="hasNextPage">
-      <ion-button (click)="loadMore()" [disabled]="isLoadingMore">
-        <ion-spinner *ngIf="isLoadingMore" name="dots"></ion-spinner>
-        <span *ngIf="!isLoadingMore">Carregar mais episódios</span>
-      </ion-button>
-    </div>
   </div>
 </ion-content>

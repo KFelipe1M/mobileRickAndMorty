@@ -1,13 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
-import {
-  Character,
-  CharacterGenderApi,
-  CharacterStatusApi,
-} from '../models/character.model';
-import {
-  CharacterQueryResult,
-  RickAndMortyService,
-} from '../services/rick-and-morty.services';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
+import {Character,CharacterGenderApi,CharacterStatusApi,} from '../models/character.model';
+import {CharacterQueryResult,RickAndMortyService,} from '../services/rick-and-morty.services';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-tab1',
@@ -17,6 +11,7 @@ import {
 })
 export class Tab1Page implements OnInit {
   private readonly api = inject(RickAndMortyService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   characters: Character[] = [];
   currentPage = 1;
@@ -35,8 +30,26 @@ export class Tab1Page implements OnInit {
   notFound = false;
   errorMessage: string | null = null;
 
+  // função para corrigir um erro de carregamento infinito  //
+  // a solução foi deixar o filtro todos já ativo sem mostrar as opções//
+  
   ngOnInit(): void {
+    this.selectFilters();
     this.loadCharacters(1, false);
+  }
+
+  ionViewWillEnter(): void{
+    if (!this.isLoading && this.characters.length === 0 && !this.errorMessage){
+     this.selectFilters();
+     this.loadCharacters(1, false);
+    }
+  }
+  
+  selectFilters(): void{
+   this.searchName = '';
+   this.selectedStatus = '';
+   this.selectedSpecies = '';
+   this.selectedGender = '';
   }
 
   applyFilters(): void {
@@ -44,13 +57,11 @@ export class Tab1Page implements OnInit {
   }
 
   clearFilters(): void {
-    this.searchName = '';
-    this.selectedStatus = '';
-    this.selectedSpecies = '';
-    this.selectedGender = '';
+    this.selectFilters();
     this.loadCharacters(1, false);
   }
 
+  ////
   goToPage(page: number): void {
     if (page < 1 || (this.totalPages > 0 && page > this.totalPages)) {
       return;
@@ -74,15 +85,26 @@ export class Tab1Page implements OnInit {
     } else {
       this.isLoading = true;
     }
+    this.cdr.detectChanges();
 
-    this.api
-      .getCharacters({
-        page,
-        name: this.searchName,
-        status: this.selectedStatus,
-        species: this.selectedSpecies,
-        gender: this.selectedGender,
-      })
+    try{
+      this.api
+        .getCharacters({
+          page,
+          name: this.searchName,
+          status: this.selectedStatus,
+          species: this.selectedSpecies,
+          gender: this.selectedGender,
+        })
+
+      .pipe(
+        finalize(()=>{
+         this.isLoading = false;
+         this.isLoadingMore = false;
+         this.cdr.detectChanges();
+      }
+    )
+  )
       .subscribe({
         next: (response: CharacterQueryResult) => {
           this.currentPage = page;
@@ -98,6 +120,7 @@ export class Tab1Page implements OnInit {
 
           this.isLoading = false;
           this.isLoadingMore = false;
+          this.cdr.detectChanges();
         },
         error: () => {
           this.isLoading = false;
@@ -109,6 +132,13 @@ export class Tab1Page implements OnInit {
             'Não foi possível comunicar com a API do Rick and Morty. Verifique sua conexão e tente novamente.';
         },
       });
+  } catch (err){
+    console.error('[tab1Page] Falha em sincronizar loadCharacters', err);
+    this.isLoading = false;
+    this.isLoadingMore = false;
+    this.errorMessage = 'Erro inesperado ao iniciar a busca de personagens.';
+    this.cdr.detectChanges();
+  }
   }
 
   formatStatus(status: CharacterStatusApi): string {

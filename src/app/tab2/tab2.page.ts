@@ -1,19 +1,17 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { Character } from '../models/character.model';
 import { Episode } from '../models/episode.model';
-import {
-  EpisodeQueryResult,
-  RickAndMortyService,
-} from '../services/rick-and-morty.services';
+import {EpisodeQueryResult,RickAndMortyService,} from '../services/rick-and-morty.services';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
-  styleUrls: ['tab2.page.scss'],
   standalone: false,
 })
 export class Tab2Page implements OnInit {
   private readonly api = inject(RickAndMortyService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   episodes: Episode[] = [];
   currentPage = 1;
@@ -35,7 +33,20 @@ export class Tab2Page implements OnInit {
   isLoadingCharacters = false;
 
   ngOnInit(): void {
+    this.selectFilters();
     this.loadEpisodes(1, false);
+  }
+
+  ionViewWillEnter() {
+    if (!this.isLoading && this.episodes.length === 0 && !this.errorMessage){
+     this.selectFilters();
+     this.loadEpisodes(1, false);
+    }
+  }
+
+  selectFilters(): void {
+    this.searchName = '';
+    this.searchCode = '';
   }
 
   applyFilters(): void {
@@ -78,6 +89,13 @@ export class Tab2Page implements OnInit {
         name: this.searchName,
         episode: this.searchCode,
       })
+      .pipe(
+        finalize(()=>{
+          this.isLoading = false;
+          this.isLoadingMore = false;
+          this.cdr.detectChanges();
+        })
+      )
       .subscribe({
         next: (response: EpisodeQueryResult) => {
           this.currentPage = page;
