@@ -1,4 +1,4 @@
-// Importação da API para os personagens //
+// Importação da API com as informações para os personagens //
 
 export type CharacterStatusApi = 'Alive' | 'Dead' | 'unknown';
 export type CharacterGenderApi = 'Female' | 'Male' | 'Genderless' | 'unknown';
