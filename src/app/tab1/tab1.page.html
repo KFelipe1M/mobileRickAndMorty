@@ -1,10 +1,11 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Personagens — Rick and Morty</ion-title>
+    <ion-title>Lista de Personagens: </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Busca, listagem e Filtros -->
   <section class="filters-panel">
     <ion-searchbar
       [(ngModel)]="searchName"
@@ -37,27 +38,36 @@
             <ion-select
               label="Gênero"
               labelPlacement="stacked"
-              [(ngModel)]="selectedGender"
+              [(ngModel)]="selectedStatus"
               (ionChange)="applyFilters()"
             >
               <ion-select-option value="">Todos</ion-select-option>
               <ion-select-option value="Male">Masculino</ion-select-option>
               <ion-select-option value="Female">Feminino</ion-select-option>
-              <ion-select-option value="Genderless">Sem gênero</ion-select-option>
-              <ion-select-option value="unknown">Desconhecido</ion-select-option>
+              <ion-select-option value="Gerderless">Sem genero</ion-select-option>
+              <ion-select-option value="unknow">Desconhecido</ion-select-option>
             </ion-select>
           </ion-item>
         </ion-col>
 
         <ion-col size="12" sizeMd="4">
           <ion-item>
-            <ion-input
+            <ion-select
               label="Espécie"
               labelPlacement="stacked"
               [(ngModel)]="selectedSpecies"
-              placeholder="Ex.: Human, Alien"
-              (keyup.enter)="applyFilters()"
-            ></ion-input>
+              (ionChange)="applyFilters()"
+            >
+              <ion-select-option value="">Todos</ion-select-option>
+              <ion-select-option value="Human">Human</ion-select-option>
+              <ion-select-option value="Alien">Alien</ion-select-option>
+              <ion-select-option value="Robot">Robot</ion-select-option>
+              <ion-select-option value="Humanoid">Humanoid</ion-select-option>
+              <ion-select-option value="Animal">Animal</ion-select-option>
+              <ion-select-option value="Mythological Creature">Mythical Creature</ion-select-option>
+              <ion-select-option value="Dead">Cronenberg</ion-select-option>
+              <ion-select-option value="unknown">Disease</ion-select-option>
+            </ion-select>
           </ion-item>
         </ion-col>
       </ion-row>

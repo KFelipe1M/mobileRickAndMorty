@@ -1,11 +1,11 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Episódios — Rick and Morty</ion-title>
+    <ion-title>Lista de Episódios:</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Busca e Filtros -->
+  <!-- Busca, listagem e Filtros -->
   <section class="filters-panel">
     <ion-searchbar
       [(ngModel)]="searchName"
@@ -19,21 +19,27 @@
       <ion-row>
         <ion-col size="12" sizeMd="6">
           <ion-item>
-            <ion-input
-              label="Código do episódio"
+            <ion-select
+              label="Temporada"
               labelPlacement="stacked"
-              [(ngModel)]="searchCode"
-              placeholder="Ex.: S01E01 ou S01"
-              (keyup.enter)="applyFilters()"
-            ></ion-input>
+              [(ngModel)]="searchSeason"
+              (ionChange)="applyFilters()"
+             >
+             <ion-select-option value="">Todos os episódios</ion-select-option>
+             <ion-select-option value="S01">Temporada 1 S01</ion-select-option>
+             <ion-select-option value="S02">Temporada 2 S02</ion-select-option>
+             <ion-select-option value="S03">Temporada 3 S03</ion-select-option>
+             <ion-select-option value="S04">Temporada 4 S04</ion-select-option>
+             <ion-select-option value="S05">Temporada 5 S05</ion-select-option>
+            </ion-select>
           </ion-item>
         </ion-col>
       </ion-row>
     </ion-grid>
 
     <div class="filter-actions">
-      <ion-button size="small" (click)="applyFilters()">Filtrar</ion-button>
-      <ion-button size="small" fill="outline" color="medium" (click)="clearFilters()">
+      <ion-button *ngIf="hasActiveFilters" size="small" (click)="applyFilters()">Filtrar</ion-button>
+      <ion-button *ngIf="hasActiveFilters" size="small" fill="outline" color="medium" (click)="clearFilters()">
         Limpar filtros
       </ion-button>
       <span class="result-counter" *ngIf="!isLoading && !errorMessage">
@@ -42,12 +48,8 @@
     </div>
   </section>
 
-  <!-- Personagens do episódio selecionado -->
   <ion-card *ngIf="selectedEpisode" class="selected-episode-card">
     <ion-card-header>
-      <ion-card-title>
-        Personagens em {{ selectedEpisode.episode }} — {{ selectedEpisode.name }}
-      </ion-card-title>
       <ion-card-subtitle>
         Data de exibição: {{ selectedEpisode.air_date }}
       </ion-card-subtitle>
@@ -94,7 +96,7 @@
     <ion-button fill="outline" (click)="clearFilters()">Limpar filtros</ion-button>
   </div>
 
-  <!-- Listagem de Episódios -->
+  <!-- Listagem dos Episódios -->
   <ion-grid *ngIf="!isLoading && !errorMessage && episodes.length > 0">
     <ion-row>
       <ion-col
@@ -105,8 +107,12 @@
       >
         <ion-card class="episode-card">
           <ion-card-header>
-            <ion-card-subtitle>{{ episode.episode }}</ion-card-subtitle>
-            <ion-card-title>{{ episode.name }}</ion-card-title>
+            <ion-card-subtitle>{{ episode.episode }}
+              <ng-container *ngIf="extractSeasonNumber(episode.episode) as seasonNum"></ng-container>
+            </ion-card-subtitle>
+            <ion-card-title>{{ episode.name }}
+              <ng-container *ngIf="extractEpisodeNumber(episode.episode) as epNum"></ng-container>
+            </ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
@@ -119,7 +125,7 @@
     </ion-row>
   </ion-grid>
 
-  <!-- Paginação e Carregar Mais -->
+  <!-- Botões para a paginação -->
   <div
     class="pagination-controls"
     *ngIf="!isLoading && !errorMessage && episodes.length > 0"

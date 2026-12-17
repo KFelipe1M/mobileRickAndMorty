@@ -21,7 +21,7 @@ export class Tab2Page implements OnInit {
   hasPrevPage = false;
 
   searchName = '';
-  searchCode = '';
+  searchSeason = '';
 
   isLoading = false;
   isLoadingMore = false;
@@ -31,6 +31,8 @@ export class Tab2Page implements OnInit {
   selectedEpisode: Episode | null = null;
   episodeCharacters: Character[] = [];
   isLoadingCharacters = false;
+
+  
 
   ngOnInit(): void {
     this.selectFilters();
@@ -43,10 +45,14 @@ export class Tab2Page implements OnInit {
      this.loadEpisodes(1, false);
     }
   }
+  
+  get hasActiveFilters(): boolean {
+    return Boolean(this.searchName.trim() || this.searchSeason.trim());
+  }
 
   selectFilters(): void {
     this.searchName = '';
-    this.searchCode = '';
+    this.searchSeason = '';
   }
 
   applyFilters(): void {
@@ -55,7 +61,7 @@ export class Tab2Page implements OnInit {
 
   clearFilters(): void {
     this.searchName = '';
-    this.searchCode = '';
+    this.searchSeason = '';
     this.loadEpisodes(1, false);
   }
 
@@ -82,12 +88,12 @@ export class Tab2Page implements OnInit {
     } else {
       this.isLoading = true;
     }
-
+    
     this.api
       .getEpisodes({
         page,
         name: this.searchName,
-        episode: this.searchCode,
+        episode: this.searchSeason,
       })
       .pipe(
         finalize(()=>{
@@ -96,6 +102,7 @@ export class Tab2Page implements OnInit {
           this.cdr.detectChanges();
         })
       )
+
       .subscribe({
         next: (response: EpisodeQueryResult) => {
           this.currentPage = page;
