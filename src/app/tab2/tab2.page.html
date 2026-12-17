@@ -14,7 +14,8 @@
       (ionInput)="applyFilters()"
       (ionClear)="applyFilters()"
     ></ion-searchbar>
-
+    
+    <!-- Filtro de temporadas -->
     <ion-grid>
       <ion-row>
         <ion-col size="12" sizeMd="6">
@@ -26,17 +27,18 @@
               (ionChange)="applyFilters()"
              >
              <ion-select-option value="">Todos os episódios</ion-select-option>
-             <ion-select-option value="S01">Temporada 1 S01</ion-select-option>
-             <ion-select-option value="S02">Temporada 2 S02</ion-select-option>
-             <ion-select-option value="S03">Temporada 3 S03</ion-select-option>
-             <ion-select-option value="S04">Temporada 4 S04</ion-select-option>
-             <ion-select-option value="S05">Temporada 5 S05</ion-select-option>
+             <ion-select-option value="S01">Temporada 1 (S01)</ion-select-option>
+             <ion-select-option value="S02">Temporada 2 (S02)</ion-select-option>
+             <ion-select-option value="S03">Temporada 3 (S03)</ion-select-option>
+             <ion-select-option value="S04">Temporada 4 (S04)</ion-select-option>
+             <ion-select-option value="S05">Temporada 5 (S05)</ion-select-option>
             </ion-select>
           </ion-item>
         </ion-col>
       </ion-row>
     </ion-grid>
 
+      <!-- Opções de filtragem e limpar informações -->
     <div class="filter-actions">
       <ion-button *ngIf="hasActiveFilters" size="small" (click)="applyFilters()">Filtrar</ion-button>
       <ion-button *ngIf="hasActiveFilters" size="small" fill="outline" color="medium" (click)="clearFilters()">

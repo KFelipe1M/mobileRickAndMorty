@@ -131,6 +131,16 @@ export class Tab2Page implements OnInit {
       });
   }
 
+  extractSeasonNumber(episode: string): number | null {
+    const match = /^S(\d+)E\d+$/i.exec(episode.trim());
+    return match ? Number(match[1]) : null;
+  }
+
+  extractEpisodeNumber(episode: string): number | null {
+    const match = /^S\d+E(\d+)$/i.exec(episode.trim());
+    return match ? Number(match[1]) : null;
+  }
+
   viewEpisodeCharacters(episode: Episode): void {
     this.selectedEpisode = episode;
     this.episodeCharacters = [];
