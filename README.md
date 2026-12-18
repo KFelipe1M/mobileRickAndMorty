@@ -193,7 +193,7 @@ Após a instalação, o projeto estará preparado para execução.
 npm install
 ```
 
-### 5.2. Opção 2 - Download manual pelo GitHub
+### 5. Opção 2 - Download manual pelo GitHub
 
 Caso não possua Git instalado, também é possível obter o projeto diretamente pelo navegador.
 
@@ -209,16 +209,16 @@ Caso não possua Git instalado, também é possível obter o projeto diretamente
 cd C:\Projetos\mobileRickAndMorty
 ```
 
-5.3. Instale as dependências:
+5.1 Instale as dependências:
 ```bash
 npm install
 ```
 
-## 5.3. Instalação e execução da aplicação
+### 6. Instalação e execução da aplicação
 
 A aplicação utiliza **Ionic** com **Angular**. Para executar o projeto, é necessário possuir **Node.js** e **npm** instalados, além das dependências do projeto.
 
-### 5.4. Instalação do Ionic CLI
+### 6.1. Instalação do Ionic CLI
 
 Caso o Ionic CLI ainda não esteja instalado globalmente, execute:
 
@@ -232,7 +232,7 @@ Para verificar se a instalação foi realizada corretamente:
 ionic --version
 ```
 
-### 5.5. Instalação das dependências
+### 6.2. Instalação das dependências
 
 Dentro da pasta raiz do projeto, execute:
 
@@ -242,7 +242,7 @@ npm install
 
 Esse comando realiza a instalação das bibliotecas e dependências necessárias, incluindo Angular, Ionic, TypeScript, RxJS e Capacitor, conforme definido no `package.json`. Aguarde a conclusão do processo antes de iniciar a aplicação.
 
-### 5.6. Inicialização do projeto Ionic
+## 5.3. Inicialização do projeto Ionic
 
 Para inicializar a configuração do Ionic CLI no projeto, caso necessário, utilize:
 
@@ -252,7 +252,7 @@ ionic init
 
 O comando `ionic init` serve para inicializar ou configurar os metadados do projeto Ionic. Ele não substitui a instalação das dependências e não precisa ser executado a cada inicialização da aplicação. Como o projeto já possui sua configuração Ionic e Capacitor, em uma instalação normal basta instalar as dependências e executar o servidor.
 
-### 5.7. Executar a aplicação
+## 6.4. Executar a aplicação
 
 Para iniciar a aplicação no navegador, utilize:
 
@@ -274,7 +274,7 @@ O servidor permanece ativo enquanto o terminal estiver em execução. Para encer
 Ctrl + C
 ```
 
-### 5.8. Executar em uma porta específica
+### 6.5. Executar em uma porta específica
 
 Caso a porta padrão esteja ocupada, é possível definir outra porta:
 
@@ -289,21 +289,21 @@ text
 http://localhost:8200
 ```
 ---
-# 6. interface mobile no navegador (DevTools / F12)
+### 7 interface mobile no navegador (DevTools / F12)
 
 Mesmo executando a aplicação no navegador com `ionic serve`, é possível visualizar e testar o comportamento da interface como em um smartphone ou tablet antes de gerar uma compilação nativa. As Ferramentas do Desenvolvedor (DevTools) oferecem um modo de visualização responsiva que ajusta a largura da tela, simula eventos de toque e permite alternar entre diferentes resoluções.
 
-### 6.1. Abrindo o modo responsivo (F12)
+### 7.1. Abrindo o modo responsivo (F12)
 Com a aplicação rodando no navegador (por exemplo, em `http://localhost:8100`):
 
 1. Pressione `F12` no teclado (ou `Ctrl + Shift + I` no Windows/Linux; `Cmd + Option + I` no macOS), ou clique com o botão direito do mouse na página e selecione **Inspecionar**.
 2. Na barra superior do painel de inspeção, clique no ícone de **Alternar barra de ferramentas de dispositivo / Modo responsivo** (representado por um smartphone e um tablet, geralmente acessível também pelo atalho `Ctrl + Shift + M` no Windows/Linux ou `Cmd + Shift + M` no macOS).
 3. A área da aplicação será enquadrada em uma janela de visualização reduzida, simulando o viewport de um dispositivo móvel.
 
-### 6.2. Escolhendo dispositivos, resoluções e orientação
+### 7.1. Escolhendo dispositivos, resoluções e orientação
 Na barra superior do modo responsivo, você pode ajustar o comportamento da tela de diferentes maneiras:
 
-### 6.3 Escolhendo Dispositivos, Resoluções e Orientação
+### 7.2 Escolhendo Dispositivos, Resoluções e Orientação
 * **Modelos ou dimensões livres:** escolha um dispositivo na barra superior ou use o modo responsivo para redimensionar manualmente ou informar largura e altura (como `375x812` ou `390x844`).
 * **Zoom / escala:** ajuste o nível de zoom (por exemplo, `50%`, `75%` ou `100%`) para visualizar a tela inteira confortavelmente.
 * **Rotação:** alterne entre orientação vertical (retrato) e horizontal (paisagem) para observar a adaptação do layout.
