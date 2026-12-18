@@ -1,71 +1,57 @@
-# Rick and Morty Mobile
+# 🌌 mobileRickAndMorty
 
 Aplicação mobile desenvolvida com **Ionic, Angular e Capacitor**, com o objetivo de consultar e apresentar informações da série *Rick and Morty* por meio da Rick and Morty API. O projeto possui duas áreas principais: **Personagens** e **Episódios**, acessíveis por uma navegação em abas.
 
 ---
 ### Links para a API e documentação do RickandMorty
-**Repositório:** `mobileRickAndMorty`  
+**Repositório da API:** https://github.com/afuh/rick-and-morty-api  
 **API:** https://rickandmortyapi.com/  
 **Documentação da API:** https://rickandmortyapi.com/documentation
 
 ## Identificação do projeto
 
-| Informação | Descrição |
+| Informações gerais|  |
 |---|---|
-| Nome do projeto | Rick and Morty Mobile |
-| Aluno(a) | kauã Filipe Moreno Marques |
+| Aluno | kauã Filipe Moreno Marques |
 | Matrícula | 01791750 |
 | Professor | JOAO FERREIRA DA SILVA JUNIOR |
+| Disciplina | Códigos de alta performance Mobile |
 | Tecnologia principal | Ionic + Angular |
 | API externa | Rick and Morty API |
-| Repositório | `mobileRickAndMorty` |
 | Ambiente testado | Windows 10, em navegador Brave |
 
 ## 1. Descrição e objetivo da aplicação
 
-O Rick and Morty Mobile é uma aplicação de consulta que consome dados de uma API pública para exibir informações sobre personagens e episódios da série *Rick and Morty*.
-
-O objetivo é demonstrar a construção de uma aplicação híbrida com Ionic e Angular, incluindo navegação entre telas, consumo de serviços HTTP, tratamento de respostas JSON, filtros, pesquisa, paginação e apresentação de estados de carregamento e erro.
-
----
+O **Rick and Morty Mobile** é uma aplicação híbrida de consulta desenvolvida com Ionic e Angular que consome dados públicos da **Rick and Morty API** para apresentar informações sobre personagens e episódios da série *Rick and Morty*. A aplicação organiza sua navegação principal por meio de abas e busca demonstrar, na prática, a estruturação de um projeto frontend moderno com consumo de serviços HTTP (`GET`), tipagem e tratamento de respostas JSON, aplicação de filtros e pesquisa, paginação dos resultados e gestão explícita dos diferentes estados da interface.
 
 ### 1.1 Tela de Personagens
+A área de personagens permite consultar e filtrar os registros disponibilizados pela API. Entre as informações apresentadas para cada personagem estão:
 
-A área de personagens permite consultar os registros disponibilizados pela API.
+* **Imagem do personagem:** retrato visual retornado pela API para identificação rápida na listagem.
+* **Nome:** identificação do personagem na série.
+* **Espécie (`species`):** classificação biológica ou tipológica do personagem conforme a API como `Human`, `Alien`, `Humanoid`, `Robot`, `Cronenberg`, `Mythological Creature`, `Animal`, `Poopybutthole` ou `unknown` (quando não definida).
+* **Gênero (`gender`):** atributo de gênero registrado na API, cujos valores padrão são `Male`, `Female`, `Genderless` (sem gênero) e `unknown` (desconhecido).
+* **Status (`status`):** indica se o personagem está vivo (`Alive`), morto (`Dead`) ou com situação desconhecida (`unknown`), exibidos na interface como vivo, morto ou desconhecido.
+* **Origem (`origin`):** local ou dimensão de origem associada ao personagem.
+* **Localização atual (`location`):** última localização conhecida do personagem segundo os dados retornados.
 
-Entre as informações apresentadas estão:
-
-- Imagem do personagem.
-- Nome.
-- Espécie.
-- Gênero.
-- Status (vivo, morto ou desconhecido).
-- Origem.
-- Localização atual.
-
-A tela também oferece recursos de pesquisa e filtragem, permitindo localizar personagens de acordo com os critérios disponíveis na interface.
+A tela também oferece recursos de pesquisa e filtragem incluindo critérios como nome, status, espécie e gênero conforme disponibilizado na interface — permitindo localizar personagens de forma rápida e combinada.
 
 ### 1.2 Tela de Episódios
+A área de episódios apresenta os episódios cadastrados na API. As informações exibidas incluem:
 
-A área de episódios apresenta os episódios cadastrados na API.
+* **Nome do episódio:** título oficial do episódio.
+* **Código de identificação:** padrão de temporada e episódio, como `S01E01`.
+* **Data de exibição:** data original em que o episódio foi ao ar.
+* **Personagens associados:** informações ou referências aos personagens que participam do episódio, conforme os dados disponibilizados pela API.
 
-As informações exibidas incluem:
+A tela oferece pesquisa por nome e/ou código do episódio, além de filtro por temporada conforme implementado na interface, com carregamento de resultados por paginação.
 
-- Nome do episódio.
-- Código de identificação, como `S01E01`.
-- Data de exibição.
-- Informações relacionadas aos personagens associados ao episódio, conforme os dados disponibilizados pela API.
+### 1.3 Estados da interface
+Durante as consultas, a aplicação pode apresentar quatro estados principais:
 
-A tela oferece pesquisa por nome e/ou código do episódio, além de filtro por temporada conforme implementado na interface. Os resultados são carregados com paginação.
-
-### 1.4 Estados da interface
-
-Durante as consultas, a aplicação pode apresentar diferentes estados:
-
-- **Carregamento:** enquanto aguarda a resposta da API.
-- **Resultados:** quando a consulta retorna registros.
-- **Sem resultados:** quando não há registros correspondentes à pesquisa ou aos filtros.
-- **Erro:** quando a consulta não pode ser concluída, por exemplo, por falta de conexão ou indisponibilidade temporária da API.
+* **Carregamento:** exibido enquanto aguarda a resposta da API.
+* **Resultados:** exibido quando a consulta retorna registros correspondentes.
 
 ---
 
@@ -207,7 +193,7 @@ Após a instalação, o projeto estará preparado para execução.
 npm install
 ```
 
-### 5.2. Opção 2 — Download manual pelo GitHub
+### 5.2. Opção 2 - Download manual pelo GitHub
 
 Caso não possua Git instalado, também é possível obter o projeto diretamente pelo navegador.
 
@@ -223,16 +209,16 @@ Caso não possua Git instalado, também é possível obter o projeto diretamente
 cd C:\Projetos\mobileRickAndMorty
 ```
 
-8. Instale as dependências:
+5.3. Instale as dependências:
 ```bash
 npm install
 ```
 
-## 6. Instalação e execução da aplicação
+## 5.3. Instalação e execução da aplicação
 
 A aplicação utiliza **Ionic** com **Angular**. Para executar o projeto, é necessário possuir **Node.js** e **npm** instalados, além das dependências do projeto.
 
-### 6.1. Instalação do Ionic CLI
+### 5.4. Instalação do Ionic CLI
 
 Caso o Ionic CLI ainda não esteja instalado globalmente, execute:
 
@@ -246,7 +232,7 @@ Para verificar se a instalação foi realizada corretamente:
 ionic --version
 ```
 
-### 6.2. Instalação das dependências
+### 5.5. Instalação das dependências
 
 Dentro da pasta raiz do projeto, execute:
 
@@ -256,7 +242,7 @@ npm install
 
 Esse comando realiza a instalação das bibliotecas e dependências necessárias, incluindo Angular, Ionic, TypeScript, RxJS e Capacitor, conforme definido no `package.json`. Aguarde a conclusão do processo antes de iniciar a aplicação.
 
-### 6.3. Inicialização do projeto Ionic
+### 5.6. Inicialização do projeto Ionic
 
 Para inicializar a configuração do Ionic CLI no projeto, caso necessário, utilize:
 
@@ -266,7 +252,7 @@ ionic init
 
 O comando `ionic init` serve para inicializar ou configurar os metadados do projeto Ionic. Ele não substitui a instalação das dependências e não precisa ser executado a cada inicialização da aplicação. Como o projeto já possui sua configuração Ionic e Capacitor, em uma instalação normal basta instalar as dependências e executar o servidor.
 
-### 6.4. Executar a aplicação
+### 5.7. Executar a aplicação
 
 Para iniciar a aplicação no navegador, utilize:
 
@@ -288,7 +274,7 @@ O servidor permanece ativo enquanto o terminal estiver em execução. Para encer
 Ctrl + C
 ```
 
-### 6.5. Executar em uma porta específica
+### 5.8. Executar em uma porta específica
 
 Caso a porta padrão esteja ocupada, é possível definir outra porta:
 
@@ -302,3 +288,25 @@ Nesse caso, acesse:
 text
 http://localhost:8200
 ```
+---
+# 6. interface mobile no navegador (DevTools / F12)
+
+Mesmo executando a aplicação no navegador com `ionic serve`, é possível visualizar e testar o comportamento da interface como em um smartphone ou tablet antes de gerar uma compilação nativa. As Ferramentas do Desenvolvedor (DevTools) oferecem um modo de visualização responsiva que ajusta a largura da tela, simula eventos de toque e permite alternar entre diferentes resoluções.
+
+### 6.1. Abrindo o modo responsivo (F12)
+Com a aplicação rodando no navegador (por exemplo, em `http://localhost:8100`):
+
+1. Pressione `F12` no teclado (ou `Ctrl + Shift + I` no Windows/Linux; `Cmd + Option + I` no macOS), ou clique com o botão direito do mouse na página e selecione **Inspecionar**.
+2. Na barra superior do painel de inspeção, clique no ícone de **Alternar barra de ferramentas de dispositivo / Modo responsivo** (representado por um smartphone e um tablet, geralmente acessível também pelo atalho `Ctrl + Shift + M` no Windows/Linux ou `Cmd + Shift + M` no macOS).
+3. A área da aplicação será enquadrada em uma janela de visualização reduzida, simulando o viewport de um dispositivo móvel.
+
+### 6.2. Escolhendo dispositivos, resoluções e orientação
+Na barra superior do modo responsivo, você pode ajustar o comportamento da tela de diferentes maneiras:
+
+### 6.3 Escolhendo Dispositivos, Resoluções e Orientação
+* **Modelos ou dimensões livres:** escolha um dispositivo na barra superior ou use o modo responsivo para redimensionar manualmente ou informar largura e altura (como `375x812` ou `390x844`).
+* **Zoom / escala:** ajuste o nível de zoom (por exemplo, `50%`, `75%` ou `100%`) para visualizar a tela inteira confortavelmente.
+* **Rotação:** alterne entre orientação vertical (retrato) e horizontal (paisagem) para observar a adaptação do layout.
+
+Caso o layout demore a se ajustar após mudar a largura ou o dispositivo, atualize a página com `F5` ou `Ctrl + R`. Lembre-se de que a simulação no navegador exige conexão com a internet para buscar os dados da API, valida a interface web e o consumo do serviço, mas não substitui testes em ambiente nativo quando há dependência direta de recursos de hardware ou sistema operacional.
+
